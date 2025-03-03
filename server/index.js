@@ -26,7 +26,12 @@ app.post("/createuser", async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
-
+app.get ('/getUser/:id',(req,res)=>{
+  const id = req.params.id;
+  userModel.findById({id})
+  .then(users =>res.json(users))
+    .catch(err=>res.json(err))
+})
 app.listen(3001, () => {
   console.log("Server is running on port 3001");
 });

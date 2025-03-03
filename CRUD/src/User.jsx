@@ -34,7 +34,7 @@ const User = () => {
                     <td>{user.email}</td>
                     <td>{user.age}</td>
                     <td>
-                      <Link to='/update' className='btn btn-warning'>Edit</Link>
+                      <Link to={`/update/${user._i}`} className='btn btn-warning'>Edit</Link>
                       <button className='bg-danger btn text-light'>Delete</button>
                     </td>
                   </tr>
