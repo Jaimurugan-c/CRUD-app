@@ -13,27 +13,32 @@ const UpdateUser = () => {
     axios
       .get(`http://localhost:3001/getUser/${id}`)
       .then((result) => {
-        console.log(result);
-        setName(result.data.name);
-        setEmail(result.data.email);
-        setAge(result.data.age);
+        if (result.data) {
+          setName(result.data.name);
+          setEmail(result.data.email);
+          setAge(result.data.age);
+        }
       })
-      .catch((err) => console.log(err));
-  }, [id]); // Added id as dependency
+      .catch((err) => console.error("Error fetching user:", err));
+  }, [id]);
 
-  const updateUser = (e) => {
+  const updateUser = async (e) => {
     e.preventDefault();
-    axios
-      .put(`http://localhost:3001/updateUser/${id}`, { name, email, age })
-      .then((result) => {
-        console.log("User updated:", result.data);
-        alert("User updated Successfully!");
-        navigate("/");
-      })
-      .catch((err) => {
-        console.error("Error updating user:", err);
-        alert("Error updating user!");
+    try {
+      const response = await axios.put(`http://localhost:3001/updateUser/${id}`, {
+        name,
+        email,
+        age,
       });
+
+      console.log("User updated:", response.data);
+      alert("User updated successfully!");
+      navigate("/");
+    } catch (error) {
+      console.error("Error updating user:", error);
+      alert("Failed to update user!");
+      navigate("/");
+    }
   };
 
   return (
@@ -50,6 +55,7 @@ const UpdateUser = () => {
               onChange={(e) => setName(e.target.value)}
               placeholder="Enter Name"
               className="form-control"
+              required
             />
           </div>
           <div className="mb-3">
@@ -61,6 +67,7 @@ const UpdateUser = () => {
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter Email"
               className="form-control"
+              required
             />
           </div>
           <div className="mb-3">
@@ -72,6 +79,7 @@ const UpdateUser = () => {
               onChange={(e) => setAge(e.target.value)}
               placeholder="Enter Age"
               className="form-control"
+              required
             />
           </div>
           <button type="submit" className="btn btn-success w-100">Update</button>

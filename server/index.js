@@ -46,7 +46,12 @@ app.put("/updateUser/:id", (req, res) => {
     })
     .catch((err) => res.status(500).json({ error: err.message }));
 });
-
+ app.delete('/deleteUser/:id',(req,res) =>{
+  const id = req.params.id;
+  userModel.findByIdAndDelete({_id:id})
+  .then(res => res.json (res))
+  .catch(err =>res.json(err))
+ })
 // Create a new user
 app.post("/createuser", async (req, res) => {
   try {
