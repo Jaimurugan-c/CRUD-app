@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import axios from 'axios';
+
 import {useNavigate} from 'react-router-dom'
 const CreateUser = () => {
   const [name, setName] = useState('');
@@ -23,6 +24,7 @@ const CreateUser = () => {
   };
 
   return (
+    
     <div className='d-flex vh-100 justify-content-center align-items-center bg-primary'>
       <div className="w-50 bg-white rounded p-4 shadow">
         <h3 className="text-center mb-4">Add User</h3>
