@@ -6,12 +6,13 @@ const CreateUser = () => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [age, setAge] = useState('');
+  const [adress, setAdress] = useState('');
   const navigate = useNavigate()
 
   const Submit = (e) => {
     e.preventDefault();
     
-    axios.post("http://localhost:3001/createuser", { name, email, age })
+    axios.post("http://localhost:3001/createuser", { name, email, age, adress })
       .then((result) => {
         console.log("User Created:", result.data);
         alert("User Created Successfully!");
@@ -64,6 +65,12 @@ const CreateUser = () => {
               onChange={(e) => setAge(e.target.value)} 
               required 
             />
+          </div>
+          <div className="mb-3">
+            <label htmlFor='adress' className='form-label'>Address</label>
+            <input type='text' placeholder='enter adress' className='form-control'    
+            value={adress}
+             onChange={(e)=>setAdress(e.target.value)} />
           </div>
           <button type="submit" className='btn btn-success w-100'>Submit</button>
         </form>

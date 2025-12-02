@@ -4,6 +4,7 @@ const userSchema = new mongoose.Schema({
     name: String,
     email: String,
     age: Number,
+    adress: String,
 });
 
 const userModel = mongoose.model("users", userSchema);

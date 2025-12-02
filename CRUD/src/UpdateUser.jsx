@@ -7,6 +7,7 @@ const UpdateUser = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [age, setAge] = useState("");
+    const [adress, setAdress] = useState("");
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -17,6 +18,7 @@ const UpdateUser = () => {
           setName(result.data.name);
           setEmail(result.data.email);
           setAge(result.data.age);
+            setAdress(result.data.adress);
         }
       })
       .catch((err) => console.error("Error fetching user:", err));
@@ -29,6 +31,7 @@ const UpdateUser = () => {
         name,
         email,
         age,
+        adress,
       });
 
       console.log("User updated:", response.data);
@@ -78,6 +81,18 @@ const UpdateUser = () => {
               value={age}
               onChange={(e) => setAge(e.target.value)}
               placeholder="Enter Age"
+              className="form-control"
+              required
+            />
+          </div>
+            <div className="mb-3">
+            <label htmlFor="age" className="form-label">Adress</label>
+            <input
+              type="text"
+              id="adress"
+              value={adress}
+              onChange={(e) => setAdress(e.target.value)}
+              placeholder="Enter Adress"
               className="form-control"
               required
             />

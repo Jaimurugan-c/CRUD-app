@@ -32,6 +32,7 @@ const User = () => {
                   <th>Name</th>
                   <th>Email</th>
                   <th>Age</th>
+                  <th>Adress</th>
                   <th>Actions</th>
                 </tr>
               </thead>
@@ -41,6 +42,7 @@ const User = () => {
                     <td>{user.name}</td>
                     <td>{user.email}</td>
                     <td>{user.age}</td>
+                    <td>{user.adress}</td>
                     <td className='d-flex gap-2'>
                       <Link to={`/update/${user._id}`} className='btn btn-warning'>Edit</Link>
                       <button className='bg-danger btn text-light' onClick={(e)=> handleDelete(user._id)}>Delete</button>
