@@ -5,6 +5,11 @@ const userSchema = new mongoose.Schema({
     email: String,
     age: Number,
     adress: String,
+    gender: {
+  type: String,
+  enum: ["male", "female", "other"]
+}
+
 });
 
 const userModel = mongoose.model("users", userSchema);
