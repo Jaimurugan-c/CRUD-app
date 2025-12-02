@@ -12,7 +12,7 @@ const App = () => {
       <Routes>
              <Route path='/' element={<User/>}/>
              <Route path='/create' element={<CreateUser/>}/>
-           <Route path='/update' element={<UpdateUser/>}></Route>
+           <Route path='/update/:id' element={<UpdateUser/>}></Route>
       </Routes>
      </BrowserRouter>
          </div>
